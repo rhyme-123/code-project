@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>二进制探险家 - 完整版</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #ff6b6b;
+            text-shadow: 2px 2px 0 #ffd166;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .intro {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            background-color: #ffd166;
+            border-radius: 50px;
+            margin: 0 10px 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .tab.active {
+            background-color: #06d6a0;
+            color: white;
+        }
+        
+        .content {
+            display: none;
+            padding: 20px;
+            background-color: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content.active {
+            display: block;
+        }
+        
+        h2 {
+            color: #118ab2;
+            border-bottom: 3px dotted #ffd166;
+            padding-bottom: 10px;
+        }
+        
+        .explanation {
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .example {
+            background-color: #e9f5db;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .interactive-area {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .question {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #073b4c;
+        }
+        
+        input[type="text"] {
+            padding: 10px 15px;
+            font-size: 1.1rem;
+            border: 2px solid #06d6a0;
+            border-radius: 8px;
+            width: 200px;
+            margin-right: 10px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background-color: #118ab2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #0a5f7a;
+        }
+        
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            min-height: 30px;
+        }
+        
+        .correct {
+            color: #06d6a0;
+        }
+        
+        .incorrect {
+            color: #ef476f;
+        }
+        
+        .binary-digit {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            background-color: #ffd166;
+            margin: 5px;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+        
+        .bit-value {
+            display: inline-block;
+            width: 40px;
+            margin: 5px;
+            text-align: center;
+            font-weight: bold;
+            color: #118ab2;
+        }
+        
+        .visual-box {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .bit-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 10px;
+        }
+        
+        /* 最终挑战样式 */
+        .challenge-container {
+            margin-top: 20px;
+        }
+        
+        .challenge-question {
+            background-color: #f0f7ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 5px solid #118ab2;
+        }
+        
+        .challenge-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .option {
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background-color: #dee2e6;
+        }
+        
+        .option.selected {
+            background-color: #8ce5ff;
+            font-weight: bold;
+        }
+        
+        .submit-btn {
+            background-color: #06d6a0;
+            font-size: 1.2rem;
+            padding: 12px 25px;
+            margin-top: 20px;
+        }
+        
+        .submit-btn:hover {
+            background-color: #04b586;
+        }
+        
+        .score-container {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #c2e9fb, #a1c4fd);
+            border-radius: 15px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: #06d6a0;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .analysis {
+            margin-top: 20px;
+            text-align: left;
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .analysis h3 {
+            color: #118ab2;
+            border-bottom: 2px solid #ffd166;
+            padding-bottom: 5px;
+        }
+        
+        .analysis-item {
+            margin: 10px 0;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 600px) {
+            .tab {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .binary-digit, .bit-value {
+                width: 30px;
+                height: 30px;
+                line-height: 30px;
+                font-size: 0.9rem;
+            }
+            
+            .challenge-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>二进制探险家</h1>
+            <p class="intro">欢迎来到二进制世界！在这里你将学习计算机的语言，成为数字小专家！</p>
+        </header>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('basics')">二进制基础</div>
+            <div class="tab" onclick="showTab('conversion')">进制转换</div>
+            <div class="tab" onclick="showTab('addition')">二进制加法</div>
+            <div class="tab" onclick="showTab('subtraction')">二进制减法</div>
+            <div class="tab" onclick="showTab('challenge')">最终挑战</div>
+        </div>
+        
+        <div id="basics" class="content active">
+            <h2>二进制是什么？</h2>
+            <p class="explanation">
+                二进制是一种计数系统，它只使用两个数字：<strong>0</strong> 和 <strong>1</strong>。这是我们计算机使用的语言！
+            </p>
+            
+            <div class="example">
+                <p>想象一下，二进制就像电灯开关：</p>
+                <ul>
+                    <li>💡 关 = 0</li>
+                    <li>💡 开 = 1</li>
+                </ul>
+                <p>计算机使用数百万个这样的"开关"来处理信息！</p>
+            </div>
+            
+            <h3>二进制位 (Bits)</h3>
+            <p>二进制中的每一个0或1称为一个"位"(bit)，是计算机信息的最小单位。</p>
+            
+            <div class="visual-box">
+                <div class="bit-container">
+                    <div class="binary-digit">1</div>
+                    <div class="bit-value">1</div>
+                </div>
+                <div class="bit-container">
+                    <div class="binary-digit">0</div>
+                    <div class="bit-value">0</div>
+                </div>
+                <div class="bit-container">
+                    <div class="binary-digit">1</div>
+                    <div class="bit-value">1</div>
+                </div>
+                <div class="bit-container">
+                    <div class="binary-digit">1</div>
+                    <div class="bit-value">1</div>
+                </div>
+            </div>
+            
+            <div class="interactive-area">
+                <div class="question">这里有几个二进制位？: 1 0 1 1 0</div>
+                <input type="text" id="bits-count" placeholder="输入数字">
+                <button onclick="checkBitsCount()">检查答案</button>
+                <div class="result" id="bits-result"></div>
+            </div>
+        </div>
+        
+        <div id="conversion" class="content">
+            <h2>二进制与十进制转换</h2>
+            <p class="explanation">
+                我们可以把二进制数转换成十进制数，也可以把十进制数转换成二进制数。
+            </p>
+            
+            <h3>二进制转十进制</h3>
+            <p>每一位二进制数字代表2的某次幂，从右向左数：</p>
+            
+            <div class="example">
+                <p>二进制数: 1 0 1 1</p>
+                <p>从右向左计算:</p>
+                <p>1×1 (2⁰) + 1×2 (2¹) + 0×4 (2²) + 1×8 (2³) = 1 + 2 + 0 + 8 = 11</p>
+                <p>所以二进制数 1011 = 十进制数 11</p>
+            </div>
+            
+            <h3>十进制转二进制</h3>
+            <p>用2连续除十进制数，记录余数，直到商为0。然后从下往上读取余数。</p>
+            
+            <div class="example">
+                <p>把十进制数14转换成二进制:</p>
+                <p>14 ÷ 2 = 7 余 0</p>
+                <p>7 ÷ 2 = 3 余 1</p>
+                <p>3 ÷ 2 = 1 余 1</p>
+                <p>1 ÷ 2 = 0 余 1</p>
+                <p>从下往上读余数: 1 1 1 0</p>
+                <p>所以十进制数14 = 二进制数1110</p>
+            </div>
+            
+            <div class="interactive-area">
+                <div class="question" id="conversion-question">二进制数 1101 等于十进制数的多少？</div>
+                <input type="text" id="conversion-answer" placeholder="输入答案">
+                <button onclick="checkConversion()">检查答案</button>
+                <div class="result" id="conversion-result"></div>
+            </div>
+        </div>
+        
+        <div id="addition" class="content">
+            <h2>二进制加法</h2>
+            <p class="explanation">
+                二进制加法跟十进制加法很像，但是要记住：在二进制中，1 + 1 = 10（读作"壹零"）
+            </p>
+            
+            <h3>二进制加法规则：</h3>
+            <ul>
+                <li>0 + 0 = 0</li>
+                <li>0 + 1 = 1</li>
+                <li>1 + 0 = 1</li>
+                <li>1 + 1 = 10（写0，进位1）</li>
+                <li>1 + 1 + 1 = 11（写1，进位1）</li>
+            </ul>
+            
+            <div class="example">
+                <p>让我们计算 1011 + 111：</p>
+                <pre>
+   1011
+ + 0111
+ ------
+  10010
+                </pre>
+                <p>从右向左逐位计算，记得进位！</p>
+            </div>
+            
+            <div class="interactive-area">
+                <div class="question" id="addition-question">计算：1010 + 110 = ?</div>
+                <input type="text" id="addition-answer" placeholder="输入二进制答案">
+                <button onclick="checkAddition()">检查答案</button>
+                <div class="result" id="addition-result"></div>
+            </div>
+        </div>
+        
+        <div id="subtraction" class="content">
+            <h2>二进制减法</h2>
+            <p class="explanation">
+                二进制减法也遵循类似的规则，有时需要借位。
+            </p>
+            
+            <h3>二进制减法规则：</h3>
+            <ul>
+                <li>0 - 0 = 0</li>
+                <li>1 - 0 = 1</li>
+                <li>1 - 1 = 0</li>
+                <li>0 - 1 = 1（需要借位）</li>
+            </ul>
+            
+            <div class="example">
+                <p>让我们计算 1100 - 101：</p>
+                <pre>
+   1100
+ - 0101
+ ------
+   0111
+                </pre>
+                <p>从右向左逐位计算，需要时借位！</p>
+            </div>
+            
+            <div class="interactive-area">
+                <div class="question" id="subtraction-question">计算：1010 - 011 = ?</div>
+                <input type="text" id="subtraction-answer" placeholder="输入二进制答案">
+                <button onclick="checkSubtraction()">检查答案</button>
+                <div class="result" id="subtraction-result"></div>
+            </div>
+        </div>
+        
+        <div id="challenge" class="content">
+            <h2>最终挑战</h2>
+            <p class="explanation">
+                你已经学习了二进制的基础知识！现在来完成最终挑战吧！<br>
+                一共8道题目，涵盖所有学习内容。完成后会得到分数和简单分析。
+            </p>
+            
+            <div class="challenge-container">
+                <div class="challenge-question">
+                    <p>1. 二进制数 101101 有多少位？</p>
+                    <div class="challenge-options">
+                        <div class="option" onclick="selectOption(this, 1)">A. 5位</div>
+                        <div class="option" onclick="selectOption(this, 1)">B. 6位</div>
+                        <div class="option" onclick="selectOption(this, 1)">C. 7位</div>
+                        <div class="option" onclick="selectOption(this, 1)">D. 8位</div>
+                    </div>
+                </div>
+                
+                <div class="challenge-question">
+                    <p>2. 二进制数 1101 对应的十进制数是多少？</p>
+                    <div class="challenge-options">
+                        <div class="option" onclick="selectOption(this, 2)">A. 12</div>
+                        <div class="option" onclick="selectOption(this, 2)">B. 13</div>
+                        <div class="option" onclick="selectOption(this, 2)">C. 14</div>
+                        <div class="option" onclick="selectOption(this, 2)">D. 15</div>
+                    </div>
+                </div>
+                
+                <div class="challenge-question">
+                    <p>3. 十进制数 18 对应的二进制数是多少？</p>
+                    <div class="challenge-options">
+                        <div class="option" onclick="selectOption(this, 3)">A. 10010</div>
+                        <div class="option" onclick="selectOption(this, 3)">B. 10011</div>
+                        <div class="option" onclick="selectOption(this, 3)">C. 10100</div>
+                        <div class="option" onclick="selectOption(this, 3)">D. 10101</div>
+                    </div>
+                </div>
+                
+                <div class="challenge-question">
+                    <p>4. 二进制加法：1010 + 0011 = ?</p>
+                    <div class="challenge-options">
+                        <div class="option" onclick="selectOption(this, 4)">A. 1100</div>
+                        <div class="option" onclick="selectOption(this, 4)">B. 1101</div>
+                        <div class="option" onclick="selectOption(this, 4)">C. 1110</div>
+                        <div class="option" onclick="selectOption(this, 4)">D. 1111</div>
+                    </div>
+                </div>
+                
+                <div class="challenge-question">
+                    <p>5. 二进制减法：1100 - 0101 = ?</p>
+                    <div class="challenge-options">
+                        <div class="option" onclick="selectOption(this, 5)">A. 0101</div>
+                        <div class="option" onclick="selectOption(this, 5)">B. 0110</div>
+                        <div class="option" onclick="selectOption(this, 5)">C. 0111</div>
+                        <div class="option" onclick="selectOption(this, 5)">D. 1001</div>
+                    </div>
+                </div>
+                
+                <div class="challenge-question">
+                    <p>6. 下列哪个二进制数最大？</p>
+                    <div class="challenge-options">
+                        <div class="option" onclick="selectOption(this, 6)">A. 1010</div>
+                        <div class="option" onclick="selectOption(this, 6)">B. 1001</div>
+                        <div class="option" onclick="selectOption(this, 6)">C. 1100</div>
+                        <div class="option" onclick="selectOption(this, 6)">D. 1011</div>
+                    </div>
+                </div>
+                
+                <div class="challenge-question">
+                    <p>7. 二进制加法：1111 + 0001 = ?</p>
+                    <div class="challenge-options">
+                        <div class="option" onclick="selectOption(this, 7)">A. 10000</div>
+                        <div class="option" onclick="selectOption(this, 7)">B. 10001</div>
+                        <div class="option" onclick="selectOption(this, 7)">C. 11110</div>
+                        <div class="option" onclick="selectOption(this, 7)">D. 11111</div>
+                    </div>
+                </div>
+                
+                <div class="challenge-question">
+                    <p>8. 二进制减法：1010 - 0110 = ?</p>
+                    <div class="challenge-options">
+                        <div class="option" onclick="selectOption(this, 8)">A. 0100</div>
+                        <div class="option" onclick="selectOption(this, 8)">B. 0101</div>
+                        <div class="option" onclick="selectOption(this, 8)">C. 0110</div>
+                        <div class="option" onclick="selectOption(this, 8)">D. 0111</div>
+                    </div>
+                </div>
+                
+                <button class="submit-btn" onclick="submitChallenge()">提交答案</button>
+                
+                <div class="score-container" id="score-container">
+                    <h2>挑战结果</h2>
+                    <div class="score-circle" id="score-circle">0/8</div>
+                    <div class="analysis">
+                        <h3>表现分析</h3>
+                        <div class="analysis-item" id="analysis-basics">二进制基础: 0/1</div>
+                        <div class="analysis-item" id="analysis-conversion">进制转换: 0/2</div>
+                        <div class="analysis-item" id="analysis-addition">二进制加法: 0/2</div>
+                        <div class="analysis-item" id="analysis-subtraction">二进制减法: 0/2</div>
+                        <div class="analysis-item" id="analysis-comparison">比较大小: 0/1</div>
+                        <p id="feedback-text">继续加油！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>二进制探险家 - 为四年级小学生设计的二进制学习游戏</p>
+        </footer>
+    </div>
+
+    <script>
+        // 显示选中的标签页
+        function showTab(tabName) {
+            // 隐藏所有内容
+            const contents = document.getElementsByClassName('content');
+            for (let i = 0; i < contents.length; i++) {
+                contents[i].classList.remove('active');
+            }
+            
+            // 取消所有标签的激活状态
+            const tabs = document.getElementsByClassName('tab');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            
+            // 显示选中的内容并激活标签
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+        
+        // 检查二进制位数答案
+        function checkBitsCount() {
+            const userAnswer = document.getElementById('bits-count').value;
+            const resultElement = document.getElementById('bits-result');
+            
+            if (userAnswer === '5') {
+                resultElement.textContent = '正确！你真棒！';
+                resultElement.className = 'result correct';
+            } else {
+                resultElement.textContent = '再试一次！数一数有几个数字？';
+                resultElement.className = 'result incorrect';
+            }
+        }
+        
+        // 检查转换答案
+        function checkConversion() {
+            const userAnswer = document.getElementById('conversion-answer').value;
+            const resultElement = document.getElementById('conversion-result');
+            
+            if (userAnswer === '13') {
+                resultElement.textContent = '正确！二进制1101等于十进制13';
+                resultElement.className = 'result correct';
+            } else {
+                resultElement.textContent = '再试一次！记住：8+4+0+1=13';
+                resultElement.className = 'result incorrect';
+            }
+        }
+        
+        // 检查加法答案
+        function checkAddition() {
+            const userAnswer = document.getElementById('addition-answer').value;
+            const resultElement = document.getElementById('addition-result');
+            
+            if (userAnswer === '10000') {
+                resultElement.textContent = '正确！1010 + 110 = 10000';
+                resultElement.className = 'result correct';
+            } else {
+                resultElement.textContent = '再试一次！记得进位哦';
+                resultElement.className = 'result incorrect';
+            }
+        }
+        
+        // 检查减法答案
+        function checkSubtraction() {
+            const userAnswer = document.getElementById('subtraction-answer').value;
+            const resultElement = document.getElementById('subtraction-result');
+            
+            if (userAnswer === '111') {
+                resultElement.textContent = '正确！1010 - 011 = 111';
+                resultElement.className = 'result correct';
+            } else {
+                resultElement.textContent = '再试一次！记得借位哦';
+                resultElement.className = 'result incorrect';
+            }
+        }
+        
+        // 最终挑战相关代码
+        const correctAnswers = {
+            1: "B. 6位",
+            2: "B. 13",
+            3: "A. 10010",
+            4: "B. 1101",
+            5: "C. 0111",
+            6: "C. 1100",
+            7: "A. 10000",
+            8: "A. 0100"
+        };
+        
+        const categoryMap = {
+            1: "basics",
+            2: "conversion",
+            3: "conversion",
+            4: "addition",
+            5: "subtraction",
+            6: "comparison",
+            7: "addition",
+            8: "subtraction"
+        };
+        
+        const userAnswers = {};
+        
+        function selectOption(optionElement, questionNumber) {
+            // 移除同一问题中其他选项的选中状态
+            const options = optionElement.parentElement.querySelectorAll('.option');
+            options.forEach(option => option.classList.remove('selected'));
+            
+            // 标记当前选项为选中状态
+            optionElement.classList.add('selected');
+            
+            // 记录用户答案
+            userAnswers[questionNumber] = optionElement.textContent;
+        }
+        
+        function submitChallenge() {
+            let score = 0;
+            const categoryScores = {
+                basics: 0,
+                conversion: 0,
+                addition: 0,
+                subtraction: 0,
+                comparison: 0
+            };
+            
+            const categoryTotals = {
+                basics: 1,
+                conversion: 2,
+                addition: 2,
+                subtraction: 2,
+                comparison: 1
+            };
+            
+            // 检查每个问题的答案
+            for (let i = 1; i <= 8; i++) {
+                if (userAnswers[i] === correctAnswers[i]) {
+                    score++;
+                    categoryScores[categoryMap[i]]++;
+                }
+            }
+            
+            // 显示分数
+            document.getElementById('score-circle').textContent = `${score}/8`;
+            document.getElementById('analysis-basics').textContent = `二进制基础: ${categoryScores.basics}/${categoryTotals.basics}`;
+            document.getElementById('analysis-conversion').textContent = `进制转换: ${categoryScores.conversion}/${categoryTotals.conversion}`;
+            document.getElementById('analysis-addition').textContent = `二进制加法: ${categoryScores.addition}/${categoryTotals.addition}`;
+            document.getElementById('analysis-subtraction').textContent = `二进制减法: ${categoryScores.subtraction}/${categoryTotals.subtraction}`;
+            document.getElementById('analysis-comparison').textContent = `比较大小: ${categoryScores.comparison}/${categoryTotals.comparison}`;
+            
+            // 提供反馈
+            const feedbackText = document.getElementById('feedback-text');
+            if (score === 8) {
+                feedbackText.textContent = "太棒了！你是二进制大师！";
+            } else if (score >= 6) {
+                feedbackText.textContent = "做得很好！再复习一下就可以更完美了！";
+            } else if (score >= 4) {
+                feedbackText.textContent = "不错！但还需要更多练习。";
+            } else {
+                feedbackText.textContent = "继续努力！回顾一下前面的课程会有帮助。";
+            }
+            
+            // 显示分数容器
+            document.getElementById('score-container').style.display = 'block';
+            
+            // 滚动到结果区域
+            document.getElementById('score-container').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
